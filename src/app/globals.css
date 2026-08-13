@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  /* Pierre de Paris — warm limestone, the base of every Haussmannian facade */
+  --color-pierre: #f1ebe0;
+  --color-pierre-deep: #e6ddc9;
+
+  /* Ardoise — the blue-slate zinc of Parisian rooftops, used for dark sections */
+  --color-ardoise: #182626;
+  --color-ardoise-2: #223434;
+
+  /* Encre — ink for text */
+  --color-encre: #1c1b17;
+  --color-encre-soft: #4a463d;
+
+  /* Cuivre — weathered copper, the accent (guttering, door numbers, balcony rails) */
+  --color-cuivre: #b1601f;
+  --color-cuivre-light: #d68a3f;
+  --color-cuivre-pale: #f2e2cd;
+
+  --color-blanc: #fdfbf6;
+  --color-ligne: rgba(28, 27, 23, 0.12);
+
+  --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@theme inline {
+  --color-pierre: var(--color-pierre);
+  --color-pierre-deep: var(--color-pierre-deep);
+  --color-ardoise: var(--color-ardoise);
+  --color-ardoise-2: var(--color-ardoise-2);
+  --color-encre: var(--color-encre);
+  --color-encre-soft: var(--color-encre-soft);
+  --color-cuivre: var(--color-cuivre);
+  --color-cuivre-light: var(--color-cuivre-light);
+  --color-cuivre-pale: var(--color-cuivre-pale);
+  --color-blanc: var(--color-blanc);
+  --color-ligne: var(--color-ligne);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-pierre);
+  color: var(--color-encre);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--color-cuivre);
+  color: var(--color-blanc);
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-cuivre);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* thin hairline rule used across the site instead of shadows/borders-radius-heavy cards */
+.hairline {
+  border-color: var(--color-ligne);
+}
+
+/* numbered plaque tag used on property cards, echoing Parisian door-number plaques */
+.plaque {
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
